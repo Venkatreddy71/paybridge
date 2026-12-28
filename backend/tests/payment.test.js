@@ -11,11 +11,11 @@ describe('PayBridge financial tools security & calculation checks', () => {
     assert.match(status.note, /Demo data/i);
   });
 
-  it('calculates savings and formats INR breakdown cleanly', async () => {
+  it('calculates savings and returns structured invoice and saving breakdown', async () => {
     const res = await savingsTool.calculate(1000, 'USD', 'HDFC');
-    assert.equal(res.foreign_amount, 1000);
-    assert.equal(res.currency, 'USD');
-    assert.ok(res.you_save_inr >= 0);
+    assert.equal(res.invoice.amount, 1000);
+    assert.equal(res.invoice.currency, 'USD');
+    assert.ok(typeof res.saving.inr === 'number' && res.saving.inr >= 0);
   });
 
   it('compares multiple banks sorted by spread/payout', async () => {
