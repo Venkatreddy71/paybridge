@@ -11,9 +11,18 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // ── Middleware ──────────────────────────────────────────────────────────────
-//app.use(cors({ origin: 'http://localhost:3000' }));
-app.use(cors());
-app.use(express.json());
+const allowedOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim()).filter(Boolean)
+  : null;
+
+app.use(
+  cors(
+    allowedOrigins
+      ? { origin: allowedOrigins }
+      : undefined
+  )
+);
+app.use(express.json({ limit: '1mb' }));
 
 // ── Request logger ──────────────────────────────────────────────────────────
 app.use((req, _res, next) => {
@@ -34,7 +43,10 @@ app.get('/health', (_req, res) => {
 // ── Error handler ───────────────────────────────────────────────────────────
 app.use((err, _req, res, _next) => {
   console.error('Server error:', err.message);
-  res.status(500).json({ error: 'Internal server error', message: err.message });
+  res.status(500).json({
+    error: 'Internal server error',
+    message: process.env.NODE_ENV === 'production' ? 'Unexpected server error' : err.message,
+  });
 });
 
 app.listen(PORT, () => {

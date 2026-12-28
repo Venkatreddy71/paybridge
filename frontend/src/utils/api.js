@@ -1,11 +1,8 @@
 import axios from 'axios';
 
-//const api = axios.create({ baseURL: '/api' });
-
 const api = axios.create({
-  baseURL: "https://paybridge-ntwu.onrender.com/api"
+  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:3001/api',
 });
-//console.log("API URL:", api.defaults.baseURL);
 
 // ── FX ────────────────────────────────────────────────────────────────────
 export const fetchRate = (from = 'USD', to = 'INR') =>
