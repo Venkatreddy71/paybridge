@@ -2,7 +2,7 @@
 
 An AI-powered cross-border payment advisory prototype combining an Anthropic Claude tool-calling agent (with a plain Groq fallback) and live interbank FX lookups to estimate bank spread differences for Indian SMEs.
 
-> **Prototype Note:** Settlement status (`PB-001`, `PB-002`) and bank spread percentages use simulated/reference demo data; no real funds are moved.
+> **Prototype Note:** Settlement status (`PB-001`, `PB-002`) and bank spread percentages (`BANK_SPREADS`) use simulated/reference demo data; no real funds are moved. The primary Anthropic Claude agent calls live FX/savings tools, while the automatic Groq fallback generates plain-text responses without invoking tools.
 
 ## Project Structure
 
@@ -18,6 +18,7 @@ paybridge/
 ├── backend/           # Node.js + Express API
 │   ├── routes/
 │   ├── tools/
+│   ├── tests/
 │   ├── .env.example
 │   ├── server.js
 │   └── package.json
@@ -42,12 +43,18 @@ Copy `backend/.env.example` to `backend/.env`:
 ANTHROPIC_API_KEY=your_anthropic_api_key_here
 GROQ_API_KEY=your_groq_api_key_here
 OPENEXCHANGE_APP_ID=your_openexchangerates_app_id_here
+CLIENT_URL=http://localhost:3000
 PORT=3001
 ```
+*(FX and spread calculation endpoints work even without AI keys, falling back to `open.er-api.com` or static reference rates when offline; AI chat requires at least one of `ANTHROPIC_API_KEY` or `GROQ_API_KEY`.)*
+
 Optionally copy `frontend/.env.example` to `frontend/.env` to customize `REACT_APP_API_URL` (defaults to `http://localhost:3001/api`).
 
-### 3. Run Locally
+### 3. Run Locally & Test
 ```bash
+# Run backend automated tests
+cd backend && npm test
+
 # Terminal 1 — Backend (http://localhost:3001)
 cd backend
 npm start
