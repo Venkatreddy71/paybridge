@@ -9,11 +9,12 @@ const paymentTool = require('../tools/paymentTool');
 router.post('/calculate', async (req, res) => {
   try {
     const { amount, currency, bankName } = req.body;
-    if (!amount || !currency) {
-      return res.status(400).json({ error: 'amount and currency are required' });
+    const parsedAmount = Number(amount);
+    if (!Number.isFinite(parsedAmount) || parsedAmount <= 0 || typeof currency !== 'string' || !currency.trim()) {
+      return res.status(400).json({ error: 'Positive numeric amount and currency string are required' });
     }
     const result = await savingsTool.calculate(
-      parseFloat(amount), currency, bankName || 'typical'
+      parsedAmount, currency.trim().toUpperCase(), bankName || 'typical'
     );
     res.json({ success: true, data: result });
   } catch (err) {
@@ -26,10 +27,11 @@ router.post('/calculate', async (req, res) => {
 router.post('/compare-banks', async (req, res) => {
   try {
     const { amount, currency } = req.body;
-    if (!amount || !currency) {
-      return res.status(400).json({ error: 'amount and currency are required' });
+    const parsedAmount = Number(amount);
+    if (!Number.isFinite(parsedAmount) || parsedAmount <= 0 || typeof currency !== 'string' || !currency.trim()) {
+      return res.status(400).json({ error: 'Positive numeric amount and currency string are required' });
     }
-    const result = await banksTool.compareAll(parseFloat(amount), currency);
+    const result = await banksTool.compareAll(parsedAmount, currency.trim().toUpperCase());
     res.json({ success: true, data: result });
   } catch (err) {
     res.status(500).json({ error: err.message });
