@@ -48,7 +48,7 @@ PORT=3001
 ```
 *(FX and spread calculation endpoints work even without AI keys, falling back to `open.er-api.com` or static reference rates when offline; AI chat requires at least one of `ANTHROPIC_API_KEY` or `GROQ_API_KEY`. `server.js` accepts comma-separated origins via `CORS_ORIGIN` or `CLIENT_URL`.)*
 
-Optionally copy `frontend/.env.example` to `frontend/.env` to customize `REACT_APP_API_URL` (defaults to `http://localhost:3001/api`).
+Optionally copy `frontend/.env.example` to `frontend/.env` to customize `VITE_API_URL` (defaults to `http://localhost:3001/api`).
 
 ### 3. Run Locally & Test
 ```bash
@@ -59,9 +59,13 @@ cd backend && npm test
 cd backend
 npm start
 
-# Terminal 2 — Frontend (http://localhost:3000)
+# Terminal 2 — Frontend (Vite dev server at http://localhost:3000)
 cd frontend
-npm start
+npm run dev
+
+# Production build & preview check
+cd frontend
+npm run build && npm run preview
 ```
 
 ## Demo Flow
