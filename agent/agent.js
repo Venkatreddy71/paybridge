@@ -9,20 +9,14 @@ const savingsTool  = require('../backend/tools/savingsTool');
 const banksTool    = require('../backend/tools/banksTool');
 const paymentTool  = require('../backend/tools/paymentTool');
 
-// Lazy AI clients so non-AI FX/payment endpoints start cleanly when AI keys are omitted
-function getAnthropicClient() {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    throw new Error('ANTHROPIC_API_KEY is not configured');
-  }
-  return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-}
+// ✅ Clients
+const anthropic = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY,
+});
 
-function getGroqClient() {
-  if (!process.env.GROQ_API_KEY) {
-    throw new Error('GROQ_API_KEY is not configured');
-  }
-  return new Groq({ apiKey: process.env.GROQ_API_KEY });
-}
+const groq = new Groq({
+  apiKey: process.env.GROQ_API_KEY,
+});
 
 
 // ── Tool executor ──────────────────────────────────────────────────────────
@@ -69,7 +63,7 @@ async function runAgent(messages) {
     try {
       console.log("[Agent] Trying Anthropic...");
 
-      response = await getAnthropicClient().messages.create({
+      response = await anthropic.messages.create({
         model: 'claude-sonnet-4-20250514',
         max_tokens: 1000,
         system: SYSTEM_PROMPT,
@@ -83,7 +77,7 @@ async function runAgent(messages) {
 
       // 🔁 Fallback to Groq (simple response)
       try {
-        const groqResponse = await getGroqClient().chat.completions.create({
+        const groqResponse = await groq.chat.completions.create({
           model: "llama-3.3-70b-versatile",
           messages: [
             { role: "system", content: SYSTEM_PROMPT },
