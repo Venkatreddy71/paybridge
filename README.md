@@ -43,10 +43,10 @@ Copy `backend/.env.example` to `backend/.env`:
 ANTHROPIC_API_KEY=your_anthropic_api_key_here
 GROQ_API_KEY=your_groq_api_key_here
 OPENEXCHANGE_APP_ID=your_openexchangerates_app_id_here
-CLIENT_URL=http://localhost:3000
+CORS_ORIGIN=http://localhost:3000
 PORT=3001
 ```
-*(FX and spread calculation endpoints work even without AI keys, falling back to `open.er-api.com` or static reference rates when offline; AI chat requires at least one of `ANTHROPIC_API_KEY` or `GROQ_API_KEY`.)*
+*(FX and spread calculation endpoints work even without AI keys, falling back to `open.er-api.com` or static reference rates when offline; AI chat requires at least one of `ANTHROPIC_API_KEY` or `GROQ_API_KEY`. `server.js` accepts comma-separated origins via `CORS_ORIGIN` or `CLIENT_URL`.)*
 
 Optionally copy `frontend/.env.example` to `frontend/.env` to customize `REACT_APP_API_URL` (defaults to `http://localhost:3001/api`).
 
